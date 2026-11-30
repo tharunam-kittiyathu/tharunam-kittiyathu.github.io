@@ -1,2 +1,20 @@
 # tharunam-kittiyathu.github.io
-Public page for Tharunam Kittiyathu: links, wallpapers and privacy policy
+
+The public page for **Tharunam Kittiyathu** (தருணம் கிட்டியது), served by GitHub Pages at
+<https://tharunam-kittiyathu.github.io/>.
+
+| Page | File |
+| :--- | :--- |
+| Links to the channel and Instagram | `index.html` |
+| Wallpapers from each episode | `wallpapers/` |
+| Privacy policy | `privacy.html` |
+
+Plain HTML and CSS, no build step. `.nojekyll` turns off GitHub's Jekyll processing.
+Fonts (Inter and Noto Sans Tamil) are served from `assets/fonts/`, subset to the
+characters the site uses, under the SIL Open Font License (`assets/fonts/OFL.txt`).
+
+Only finished, released assets go here: this repo is public. Wallpapers are added with
+each episode's release.
+
+The logo, artwork and text are © Tharunam Kittiyathu, all rights reserved. Wallpapers are
+free for personal use.
