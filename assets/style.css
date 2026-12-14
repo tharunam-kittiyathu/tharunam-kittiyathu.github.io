@@ -99,6 +99,8 @@ a:hover { color: var(--marutham); }
   width: 9rem;
   height: 9rem;
   border-radius: 50%;
+  /* the avatar's sky is the page colour, so a gold ring keeps its circle */
+  box-shadow: 0 0 0 3px var(--marutham);
   display: block;
   margin: 0 auto 1.25rem;
 }
