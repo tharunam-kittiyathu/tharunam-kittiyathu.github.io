@@ -9,6 +9,7 @@
   <link rel="icon" type="image/png" href="../assets/favicon.png">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
   <link rel="stylesheet" href="../assets/style.css">
+  <noscript><style>.episode[hidden] { display: block; } .note { display: none; }</style></noscript>
 </head>
 <body>
   <main class="doc">
@@ -16,10 +17,35 @@
     <h1>Wallpapers</h1>
     <p>Phone and desktop wallpapers from each episode, free for personal use.</p>
     <p class="note">The first wallpapers arrive with the first episode.</p>
+    <section class="episode" id="ep01" data-from="2026-12-25T18:00:00+05:30" hidden>
+      <h2>EP01 · நான் யார்? ஒரு சோழக் கப்பலின் கதை | Ship of Theseus in Tamil</h2>
+      <img src="ep01/EP01_preview.jpg" alt="" loading="lazy" width="960" height="540" style="max-width: 100%; height: auto">
+      <ul class="downloads">
+        <li><a href="ep01/EP01_1080x2400.png" download>Phone · 1080×2400</a></li>
+        <li><a href="ep01/EP01_1440x3200.png" download>Phone, large · 1440×3200</a></li>
+        <li><a href="ep01/EP01_2048x2732.png" download>Tablet · 2048×2732</a></li>
+        <li><a href="ep01/EP01_1920x1080.png" download>Desktop · 1920×1080</a></li>
+        <li><a href="ep01/EP01_2560x1440.png" download>Desktop QHD · 2560×1440</a></li>
+        <li><a href="ep01/EP01_3440x1440.png" download>Desktop ultrawide · 3440×1440</a></li>
+        <li><a href="ep01/EP01_3840x2160.png" download>Desktop 4K · 3840×2160</a></li>
+        <li><a href="ep01/EP01_5120x2880.png" download>Desktop 5K · 5120×2880</a></li>
+        <li><a href="ep01/EP01_original.png" download>Original (8K) · 7680×4320</a></li>
+      </ul>
+    </section>
   </main>
 
   <footer>
     <a href="../privacy.html">Privacy policy</a> · © 2026 Tharunam Kittiyathu
   </footer>
+  <script id="reveal">
+    // Show each episode's wallpapers from its publish time on.
+    for (const section of document.querySelectorAll(".episode[data-from]")) {
+      if (Date.parse(section.dataset.from) <= Date.now()) section.hidden = false;
+    }
+    const note = document.querySelector(".note");
+    if (note) note.hidden = !!document.querySelector(".episode:not([hidden])");
+    const target = location.hash && document.getElementById(location.hash.slice(1));
+    if (target && !target.hidden) target.scrollIntoView();
+  </script>
 </body>
 </html>
