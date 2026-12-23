@@ -5,10 +5,30 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Tharunam Kittiyathu: the latest episode</title>
   <meta name="robots" content="noindex">
-  <meta http-equiv="refresh" content="0; url=https://www.youtube.com/@TharunamKittiyathu">
-  <link rel="canonical" href="https://www.youtube.com/@TharunamKittiyathu">
+  <noscript><meta http-equiv="refresh" content="0; url=https://www.youtube.com/@TharunamKittiyathu"></noscript>
 </head>
 <body>
-  <p>The first episode is on its way: <a href="https://www.youtube.com/@TharunamKittiyathu">Tharunam Kittiyathu on YouTube</a></p>
+  <p>The latest episode: <a id="latest" href="https://www.youtube.com/@TharunamKittiyathu">Tharunam Kittiyathu on YouTube</a></p>
+  <script id="episodes" type="application/json">[
+  {
+    "code": "EP01",
+    "title": "நான் யார்? ஒரு சோழக் கப்பலின் கதை | Ship of Theseus in Tamil",
+    "video": "G_-b-XimZto",
+    "at": "2026-12-25T18:00:00+05:30"
+  }
+]</script>
+  <script>
+    // Open the newest episode whose publish time has passed.
+    const link = document.getElementById("latest");
+    const out = JSON.parse(document.getElementById("episodes").textContent)
+      .filter((episode) => Date.parse(episode.at) <= Date.now())
+      .sort((a, b) => Date.parse(a.at) - Date.parse(b.at));
+    if (out.length) {
+      const newest = out[out.length - 1];
+      link.href = "https://www.youtube.com/watch?v=" + encodeURIComponent(newest.video);
+      link.textContent = newest.code + " · " + newest.title;
+    }
+    location.replace(link.href);
+  </script>
 </body>
 </html>
