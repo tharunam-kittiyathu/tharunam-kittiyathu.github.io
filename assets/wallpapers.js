@@ -94,4 +94,76 @@
     }
     section.append(grid);
   }
+
+  // The page opens on a list of episodes; #ep01 shows that episode's wallpapers. It waits
+  // until the page's own script has shown every episode that is out.
+  const PER_PAGE = 6;
+  document.addEventListener("DOMContentLoaded", () => {
+    const episodes = [...document.querySelectorAll(".episode:not([hidden])")];
+    if (!episodes.length) return;
+
+    const list = document.createElement("ul");
+    list.className = "episode-list";
+    const pager = document.createElement("nav");
+    pager.className = "pager";
+    pager.setAttribute("aria-label", "Pages of episodes");
+    const all = document.createElement("a");
+    all.className = "all-episodes";
+    all.href = "#page-1";
+    all.textContent = "← All episodes";
+    episodes[0].before(all, list);
+    document.querySelector("main").append(pager);
+
+    const entries = episodes.map((section) => {
+      const item = document.createElement("li");
+      const link = document.createElement("a");
+      link.href = `#${section.id}`;
+      const picture = section.querySelector("img");
+      if (picture) link.append(picture.cloneNode());
+      const title = document.createElement("h2");
+      title.textContent = section.querySelector("h2").textContent;
+      const count = section.querySelectorAll("ul.downloads").length;
+      const detail = document.createElement("p");
+      detail.textContent = count === 1 ? "1 wallpaper" : `${count} wallpapers`;
+      link.append(title, detail);
+      item.append(link);
+      return item;
+    });
+    const pages = Math.ceil(entries.length / PER_PAGE);
+    let page = 1;
+
+    function pageLink(number, text, current) {
+      const link = document.createElement(number ? "a" : "span");
+      if (number) link.href = `#page-${number}`;
+      if (current) link.setAttribute("aria-current", "page");
+      link.textContent = text;
+      return link;
+    }
+
+    function render() {
+      const id = location.hash.slice(1);
+      const open = episodes.find((section) => section.id === id);
+      const asked = Number((id.match(/^page-(\d+)$/) || [])[1]);
+      // "All episodes" goes back to the page of the list that was left.
+      if (open) page = Math.floor(episodes.indexOf(open) / PER_PAGE) + 1;
+      else page = Math.min(Math.max(asked || 1, 1), pages);
+
+      for (const section of episodes) section.hidden = section !== open;
+      all.hidden = !open;
+      all.href = `#page-${page}`;
+      list.hidden = !!open;
+      pager.hidden = !!open || pages < 2;
+      list.replaceChildren(...entries.slice((page - 1) * PER_PAGE, page * PER_PAGE));
+      const numbers = Array.from({ length: pages }, (_, i) => pageLink(i + 1, String(i + 1), i + 1 === page));
+      pager.replaceChildren(pageLink(page > 1 ? page - 1 : 0, "← Newer"), ...numbers,
+        pageLink(page < pages ? page + 1 : 0, "Older →"));
+    }
+
+    render();
+    addEventListener("hashchange", () => {
+      if (dialog.open) dialog.close(); // Back leaves the episode the popup belongs to.
+      render();
+      scrollTo(0, 0);
+    });
+  });
 })();
