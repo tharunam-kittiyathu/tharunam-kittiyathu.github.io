@@ -14,7 +14,8 @@
     const off = (size) => Math.abs(Math.log((size.w / size.h) / (width / height)));
     const closest = Math.min(...sizes.map(off));
     const same = sizes.filter((size) => off(size) - closest < 0.05).sort((a, b) => a.w * a.h - b.w * b.h);
-    return same.find((size) => size.w >= width && size.h >= height) || same[same.length - 1];
+    // Scaled screens report a pixel or two over their real size.
+    return same.find((size) => size.w >= width - 4 && size.h >= height - 4) || same[same.length - 1];
   }
 
   // Pressing a size shows that very file, with a button to download it.
@@ -28,7 +29,11 @@
   if (dialog.showModal) document.body.append(dialog);
   // A press on the dimmed page around the box closes it.
   dialog.addEventListener("click", (event) => {
-    if (event.target === dialog) dialog.close();
+    // The box's own padding counts as the dialog too, so check where the press landed.
+    const box = dialog.getBoundingClientRect();
+    const outside = event.clientX < box.left || event.clientX > box.right ||
+      event.clientY < box.top || event.clientY > box.bottom;
+    if (event.target === dialog && outside) dialog.close();
   });
 
   function show(link, title) {
