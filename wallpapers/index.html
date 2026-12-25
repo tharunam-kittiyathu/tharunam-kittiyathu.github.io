@@ -12,7 +12,7 @@
   <noscript><style>.episode[hidden] { display: block; } .note { display: none; }</style></noscript>
 </head>
 <body>
-  <main class="doc">
+  <main class="doc gallery">
     <a class="back" href="../">← Tharunam Kittiyathu</a>
     <h1>Wallpapers</h1>
     <p>Phone and desktop wallpapers from each episode, free for personal use.</p>
@@ -100,8 +100,15 @@
   </main>
 
   <footer>
-    <a href="../privacy.html">Privacy policy</a> · © 2026 Tharunam Kittiyathu
+    <nav aria-label="Footer">
+      <a href="https://www.youtube.com/@TharunamKittiyathu">YouTube</a>
+      <a href="https://www.instagram.com/tharunamkittiyathu/">Instagram</a>
+      <a href="https://www.facebook.com/profile.php?id=61597442682323">Facebook</a>
+      <a href="../privacy.html">Privacy policy</a>
+    </nav>
+    <p>© 2026 Tharunam Kittiyathu</p>
   </footer>
+  <script src="../assets/wallpapers.js"></script>
   <script id="reveal">
     // Show each episode's wallpapers from its publish time on.
     for (const section of document.querySelectorAll(".episode[data-from]")) {
