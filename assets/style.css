@@ -343,3 +343,64 @@ main.gallery { max-width: 60rem; padding-top: 2rem; }
 @media (prefers-reduced-motion: no-preference) {
   .size-dialog[open] { animation: size-in 0.25s ease; }
 }
+
+/* The list of episodes */
+
+.all-episodes { display: inline-block; margin-top: 0.5rem; }
+.all-episodes[hidden], .episode-list[hidden], .pager[hidden] { display: none; }
+
+.episode-list {
+  list-style: none;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr));
+  gap: 1.25rem;
+}
+
+.episode-list a {
+  display: block;
+  height: 100%;
+  padding: 0.75rem;
+  border: 1px solid var(--vaanam-shadow);
+  border-radius: 1rem;
+  background: var(--vaanam-night);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.episode-list a:hover, .episode-list a:focus-visible { border-color: var(--marutham); }
+
+.episode-list img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 0.75rem;
+}
+
+.episode-list h2 { margin: 0.75rem 0 0; font-size: 1.05rem; line-height: 1.5; }
+.episode-list p { margin: 0.25rem 0 0; color: var(--muted); font-size: 0.9rem; }
+
+.pager {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 2rem;
+}
+
+.pager a, .pager span {
+  min-width: 2.5rem;
+  padding: 0.35rem 0.75rem;
+  border: 1px solid var(--vaanam-shadow);
+  border-radius: 2rem;
+  text-align: center;
+  text-decoration: none;
+  color: var(--text);
+}
+
+.pager span { opacity: 0.4; }
+.pager a:hover, .pager a:focus-visible { border-color: var(--marutham); color: var(--marutham); }
+.pager a[aria-current] { background: var(--marutham); border-color: var(--marutham); color: var(--vaanam-deep); }
