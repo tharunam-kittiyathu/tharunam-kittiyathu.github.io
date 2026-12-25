@@ -5,7 +5,7 @@ The public page for **Tharunam Kittiyathu** (தருணம் கிட்ட�
 
 | Page | File |
 | :--- | :--- |
-| Links to the channel and Instagram | `index.html` |
+| Links to the channel, Instagram and Facebook | `index.html` |
 | Wallpapers from each episode | `wallpapers/` |
 | `/latest/`: forwards to the newest episode (the channel until the first is out) | `latest/index.html` |
 | Privacy policy | `privacy.html` |

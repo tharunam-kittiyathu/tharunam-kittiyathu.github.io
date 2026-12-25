@@ -68,6 +68,9 @@ html { background: var(--vaanam-deep); }
 body {
   margin: 0;
   min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
   background:
     linear-gradient(115deg, transparent 38%, rgba(123, 108, 240, 0.10) 38%, rgba(123, 108, 240, 0.10) 58%, transparent 58%),
     var(--vaanam-deep);
@@ -83,9 +86,11 @@ body {
 }
 
 main {
+  flex: 1 0 auto;
+  width: 100%;
   max-width: 34rem;
   margin: 0 auto;
-  padding: 3rem 1rem 2rem;
+  padding: 2rem 1rem;
 }
 
 main.doc { max-width: 44rem; }
@@ -118,7 +123,7 @@ h1 {
 }
 
 .tagline {
-  margin: 0.5rem 0 2rem;
+  margin: 0.25rem 0 1.5rem;
   color: var(--muted);
 }
 
@@ -132,7 +137,7 @@ h1 {
 
 .links a {
   display: block;
-  padding: 0.9rem 1rem;
+  padding: 0.65rem 1rem;
   border: 1px solid var(--vaanam-shadow);
   border-radius: 0.75rem;
   background: var(--vaanam-night);
@@ -153,14 +158,6 @@ h1 {
   color: var(--muted);
 }
 
-.rule {
-  width: 6rem;
-  height: 0.3rem;
-  border-radius: 0.15rem;
-  background: var(--neythal-aqua);
-  margin: 2.5rem auto 0;
-}
-
 h2 {
   margin: 2rem 0 0.5rem;
   font-size: 1.25rem;
@@ -179,12 +176,170 @@ h2 {
 }
 
 footer {
-  max-width: 44rem;
-  margin: 0 auto;
-  padding: 1rem 1rem 2.5rem;
+  padding: 1.25rem 1rem;
+  border-top: 1px solid var(--vaanam-shadow);
+  background: var(--vaanam-night);
   text-align: center;
   color: var(--muted);
   font-size: 0.9rem;
 }
 
-footer a { color: var(--muted); }
+footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem 1.5rem;
+}
+
+footer a { color: var(--muted); text-decoration: none; }
+footer a:hover, footer a:focus-visible { color: var(--marutham); text-decoration: underline; }
+footer p { margin: 0.75rem 0 0; }
+
+/* Wallpapers */
+
+main.gallery { max-width: 60rem; padding-top: 2rem; }
+
+.episode h2 { font-size: 1.15rem; line-height: 1.5; margin: 2rem 0 1rem; }
+.episode h3 { font-size: 1rem; margin: 1.5rem 0 0.5rem; }
+
+.episode img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 0.75rem;
+}
+
+.downloads {
+  list-style: none;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.downloads a {
+  display: block;
+  padding: 0.35rem 0.75rem;
+  border: 1px solid var(--vaanam-shadow);
+  border-radius: 2rem;
+  font-size: 0.85rem;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.downloads a:hover, .downloads a:focus-visible { border-color: var(--marutham); color: var(--marutham); }
+
+/* The cards that assets/wallpapers.js builds */
+
+.arts {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr));
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.art {
+  padding: 0.75rem;
+  border: 1px solid var(--vaanam-shadow);
+  border-radius: 1rem;
+  background: var(--vaanam-night);
+}
+
+.art h3 { margin: 0.75rem 0 0; }
+
+.art .get, .size-dialog .get {
+  display: block;
+  margin-top: 0.75rem;
+  padding: 0.6rem 1rem;
+  border-radius: 0.6rem;
+  background: var(--marutham);
+  color: var(--vaanam-deep);
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+}
+
+.art .get:hover, .art .get:focus-visible,
+.size-dialog .get:hover, .size-dialog .get:focus-visible { background: var(--marutham-cream); color: var(--vaanam-deep); }
+
+.art summary {
+  margin-top: 0.6rem;
+  cursor: pointer;
+  color: var(--muted);
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+/* "All sizes" opens smoothly and its sizes arrive one after another. Browsers that cannot
+   animate the height still get the fade. */
+@media (prefers-reduced-motion: no-preference) {
+  .art details { interpolate-size: allow-keywords; }
+
+  .art details::details-content {
+    height: 0;
+    overflow: clip;
+    transition: height 0.3s ease, content-visibility 0.3s allow-discrete;
+  }
+
+  .art details[open]::details-content { height: auto; }
+
+  .art details[open] li { animation: size-in 0.25s ease both; }
+  .art details[open] li:nth-child(2) { animation-delay: 0.03s; }
+  .art details[open] li:nth-child(3) { animation-delay: 0.06s; }
+  .art details[open] li:nth-child(4) { animation-delay: 0.09s; }
+  .art details[open] li:nth-child(5) { animation-delay: 0.12s; }
+  .art details[open] li:nth-child(6) { animation-delay: 0.15s; }
+  .art details[open] li:nth-child(7) { animation-delay: 0.18s; }
+  .art details[open] li:nth-child(8) { animation-delay: 0.21s; }
+  .art details[open] li:nth-child(n + 9) { animation-delay: 0.24s; }
+}
+
+@keyframes size-in {
+  from { opacity: 0; transform: translateY(-0.4rem); }
+}
+
+/* The box for one size */
+
+.size-dialog {
+  width: min(32rem, calc(100vw - 2rem));
+  max-height: calc(100dvh - 2rem);
+  padding: 1.25rem;
+  border: 1px solid var(--vaanam-shadow);
+  border-radius: 1rem;
+  background: var(--vaanam-night);
+  color: var(--text);
+  text-align: center;
+}
+
+.size-dialog::backdrop { background: rgba(10, 7, 30, 0.75); }
+.size-dialog h3 { margin: 0; font-size: 1.15rem; }
+.size-dialog p { margin: 0.25rem 0 1rem; color: var(--muted); }
+
+.size-dialog img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 55dvh;
+  margin: 0 auto;
+  border-radius: 0.5rem;
+  background: var(--vaanam-deep);
+}
+
+.size-dialog button {
+  margin-top: 0.75rem;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  cursor: pointer;
+}
+
+.size-dialog button:hover, .size-dialog button:focus-visible { color: var(--marutham); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .size-dialog[open] { animation: size-in 0.25s ease; }
+}
