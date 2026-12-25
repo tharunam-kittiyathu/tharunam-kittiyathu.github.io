@@ -161,6 +161,7 @@
 
     render();
     addEventListener("hashchange", () => {
+      if (dialog.open) dialog.close(); // Back leaves the episode the popup belongs to.
       render();
       scrollTo(0, 0);
     });

@@ -347,6 +347,8 @@ main.gallery { max-width: 60rem; padding-top: 2rem; }
 /* The list of episodes */
 
 .all-episodes { display: inline-block; margin-top: 0.5rem; }
+/* A direct link scrolls to the episode: keep the way back to the list on screen. */
+.episode { scroll-margin-top: 4rem; }
 .all-episodes[hidden], .episode-list[hidden], .pager[hidden] { display: none; }
 
 .episode-list {
